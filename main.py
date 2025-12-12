@@ -1,5 +1,4 @@
 import argparse
-import os
 from pathlib import Path
 
 from pdf2image import convert_from_path
@@ -33,7 +32,7 @@ def convert_pdfs(directory: str) -> None:
 
             for i, image in enumerate(images):
                 # Save each page as an image
-                image_path = output_dir / f"page_{i + 1}.png"
+                image_path = output_dir / f"{pdf_file.stem}_page_{i + 1}.png"
                 image.save(image_path, "PNG")
                 print(f"  Saved: {image_path.name}")
 
